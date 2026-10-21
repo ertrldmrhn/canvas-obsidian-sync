@@ -1,0 +1,5 @@
+{
+  "_comment": "Drafting COURSE BASE files from syllabi. style_examples are vault-relative paths to bases whose format should be copied.",
+  "style_examples": [],
+  "min_words_to_skip": 60
+}

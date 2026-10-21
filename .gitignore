@@ -1,0 +1,35 @@
+# Your Canvas token. Never commit this.
+.canvas-token
+
+# Your own configuration and schedule: paths, course names, meeting times.
+# The .example.json files are the shipped templates.
+settings.json
+class-schedule.json
+canvas-sync-config.json
+materials-config.json
+summarize-config.json
+coursebase-config.json
+
+# Run state. Rebuilt automatically; nothing here is worth sharing.
+.canvas-sync-state.json
+.materials-state.json
+.canvas-cache.json
+.activity.json
+.lectures-index.json
+.followups.json
+.checklist.json
+.coverage.json
+.last-run
+.run-steps
+.ocr-cache/
+
+# Logs can quote assignment names and announcements.
+*.log
+
+# Staged agent output, before you review and file it.
+summaries/
+coursebases/
+
+__pycache__/
+*.pyc
+.DS_Store

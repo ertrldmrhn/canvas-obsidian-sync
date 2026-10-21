@@ -1,0 +1,70 @@
+{
+  "_comment": "Where downloaded Canvas files land, and how they get sorted. 'root' is a folder name inside the 'root' path from settings.json's parent.",
+  "root": "Coursework",
+  "folders": {
+    "EXAMPLE101": "EXAMPLE101",
+    "EXAMPLE202": "EXAMPLE202"
+  },
+  "name_from": "title",
+  "max_file_mb": 300,
+  "_order": "First matching category wins, so keep the specific ones first.",
+  "order": [
+    "syllabus",
+    "lectures",
+    "exams",
+    "assignments",
+    "readings",
+    "resources"
+  ],
+  "categories": {
+    "syllabus": [
+      "syllabus",
+      "course policy",
+      "course policies",
+      "course calendar",
+      "office hours"
+    ],
+    "lectures": [
+      "lecture",
+      "slide",
+      "slides",
+      "powerpoint",
+      "power point",
+      "handout",
+      "chapter",
+      "notes"
+    ],
+    "exams": [
+      "exam",
+      "midterm",
+      "final exam",
+      "practice test",
+      "review sheet",
+      "study guide"
+    ],
+    "assignments": [
+      "assignment",
+      "homework",
+      "hw",
+      "lab",
+      "labs",
+      "project",
+      "deliverable",
+      "deliverables",
+      "rubric",
+      "expectations",
+      "peer review",
+      "revision",
+      "survey"
+    ],
+    "readings": [
+      "reading",
+      "readings",
+      "article",
+      "textbook",
+      "paper"
+    ],
+    "resources": []
+  },
+  "_matching": "Whole-word matches only, so 'notes' will not match 'Notebooks' and 'lab' will not match 'Collaboration'."
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "Map a Canvas course slug to its vault folder name, and skip courses you do not want synced.",
+  "folders": {
+    "EXAMPLE101": "EXAMPLE101 An Example Course",
+    "EXAMPLE202": "EXAMPLE202 Async Course"
+  },
+  "ignore": [
+    "LRC",
+    "TRAINING"
+  ]
+}

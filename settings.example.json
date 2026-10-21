@@ -1,0 +1,17 @@
+{
+  "_comment": "Copy to settings.json, or just run ./setup.py which writes it for you.",
+  "canvas_host": "https://canvas.yourschool.edu",
+  "timezone": "America/New_York",
+  "vault": "~/Documents/Obsidian Vault",
+  "root": "~/Coursework",
+  "daily_notes_folder": "Daily Notes",
+  "dashboard_name": "Course Dashboard",
+  "checklist_name": "Sync Checklist",
+  "term_label": "Fall 2026",
+  "_term_label": "Heading on the dashboard and checklist notes. Blank omits it.",
+  "term": "FA26",
+  "_term": "Text common to this term's Canvas course codes, so old courses are skipped. Blank syncs everything active.",
+  "token_files": [
+    "~/.canvas-token"
+  ]
+}

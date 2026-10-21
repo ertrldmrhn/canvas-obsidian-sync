@@ -1,0 +1,80 @@
+{
+  "_comment": "Copy to class-schedule.json. Times are 24h; days are Mon Tue Wed Thu Fri.",
+  "term": {
+    "start": "2026-09-08",
+    "end": "2026-12-15"
+  },
+  "_no_class": "University-wide closures. Check your academic calendar.",
+  "no_class": [
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "_day_override": "Dates where campus runs a different weekday's schedule.",
+  "day_override": {
+    "2026-11-24": "Wed"
+  },
+  "courses": {
+    "EXAMPLE101": {
+      "title": "An Example Lecture Course",
+      "meetings": [
+        {
+          "kind": "Lecture",
+          "days": [
+            "Mon",
+            "Wed",
+            "Fri"
+          ],
+          "start": "11:15",
+          "end": "12:05",
+          "location": "Main Hall 101"
+        },
+        {
+          "kind": "Discussion",
+          "days": [
+            "Thu"
+          ],
+          "start": "14:30",
+          "end": "15:20",
+          "location": "Annex 7",
+          "no_class": [
+            "2026-09-10"
+          ],
+          "_no_class": "Per-meeting skips, e.g. no discussion in week one."
+        }
+      ],
+      "no_class": [],
+      "_no_class": "Dates this course alone does not meet.",
+      "events": [
+        {
+          "date": "2026-10-13",
+          "label": "EXAM 1 (in class)",
+          "_start": "Omit 'start' and it uses that day's class time; a label containing 'take-home' defaults to 11:59 PM."
+        },
+        {
+          "date": "2026-12-15",
+          "label": "EXAM 3 (take-home)"
+        }
+      ],
+      "_recurring": "Due items Canvas never creates \u2014 a weekly quiz handed in elsewhere, say. extra_dues.py expands these between start and end.",
+      "recurring": [
+        {
+          "label": "Weekly quiz",
+          "weekday": "Fri",
+          "time": "23:59",
+          "start": "2026-09-11",
+          "end": "2026-12-11",
+          "skip_exam_weeks": true
+        }
+      ]
+    },
+    "EXAMPLE202": {
+      "title": "An Asynchronous Course",
+      "_asynchronous": "No meetings. Suppresses the 'meeting times missing' notice.",
+      "asynchronous": true,
+      "meetings": [],
+      "no_class": [],
+      "events": []
+    }
+  }
+}

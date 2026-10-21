@@ -1,0 +1,26 @@
+{
+  "_comment": "Which courses the lecture summarizer may read slides for. Every course starts DISABLED on purpose \u2014 check its AI policy first.",
+  "enabled": {
+    "EXAMPLE101": false,
+    "EXAMPLE202": false
+  },
+  "_style_examples": "Vault-relative notes whose shape the generated topic notes should copy. Two is plenty.",
+  "style_examples": [],
+  "min_age_days": 2,
+  "_min_age_days": "Leave a lecture alone for this many days so you get first crack at it.",
+  "min_words_to_skip": 40,
+  "max_chars_per_deck": 60000,
+  "auto": {
+    "_comment": "auto_notes.py hands the briefing to a coding agent unattended and spends that agent's usage on every run. It never fails the pipeline: if it cannot run, the daily note is still written.",
+    "enabled": false,
+    "agent": "claude",
+    "_agent": "\"claude\", \"codex\", or \"custom\" with your own command below.",
+    "max_per_run": 3,
+    "bin": "",
+    "_bin": "Path to the CLI. Blank discovers it on PATH or in the usual install spots.",
+    "model": "",
+    "command": [],
+    "_command": "For agent \"custom\": argv list. {bin}, {prompt} and {root} are substituted.",
+    "timeout_seconds": 600
+  }
+}
