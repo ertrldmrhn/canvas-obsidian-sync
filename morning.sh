@@ -39,6 +39,22 @@ if [ -n "$CANVAS_HOST" ]; then
   done
 fi
 
+# One run at a time. The ticks fire every few minutes, and a catch-up run after
+# an outage downloads for far longer than that, so without this a second
+# pipeline starts on top of the first: two downloaders race and the same new
+# file lands twice, the second copy renamed .v1 as if it had been revised.
+# "force" does not claim the slot, which made a manual run collide too.
+LOCK="$HERE/.run-lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +60 2>/dev/null)" ]; then
+    rmdir "$LOCK" 2>/dev/null || true          # abandoned by a killed run
+    mkdir "$LOCK" 2>/dev/null || exit 0
+  else
+    exit 0                                     # a run is already going
+  fi
+fi
+trap 'rmdir "$LOCK" 2>/dev/null' EXIT INT TERM
+
 : > "$STEPS"            # checklist.py reads this back as the run checklist
 step() { echo "$1 $2" >> "$STEPS"; }
 

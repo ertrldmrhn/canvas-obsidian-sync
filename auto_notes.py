@@ -71,9 +71,11 @@ AGENTS: dict[str, dict] = {
                     "--add-dir", "{root}"],
         "model_flag": "--model",
         "names": ["claude"],
+        # Not claude-code-vm/*/claude: that is the desktop app's Linux payload
+        # for its own VM. It carries the executable bit and a fresh mtime, so
+        # nothing but running it reveals that it cannot run on this machine.
         "bundled": [
             Path.home() / ".claude/local/claude",
-            Path.home() / "Library/Application Support/Claude/claude-code-vm/*/claude",
             Path.home() / ".vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude",
         ],
     },
@@ -93,6 +95,16 @@ AGENTS: dict[str, dict] = {
 }
 
 
+def runnable(p: Path) -> bool:
+    """Does this binary actually run here? Being executable is not enough —
+    a file can carry the bit and still be built for another platform."""
+    try:
+        return subprocess.run([str(p), "--version"], capture_output=True,
+                              timeout=30).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def find_binary(spec: dict, configured: str = "") -> Path | None:
     """The agent's binary: configured, then on PATH, then a known install spot."""
     if configured:
@@ -110,9 +122,14 @@ def find_binary(spec: dict, configured: str = "") -> Path | None:
         elif pattern.exists():
             hits.append(pattern)
     # Newest by mtime, not by name: version strings sort badly once a component
-    # reaches double digits (2.1.100 would lose to 2.1.99).
-    hits = [h for h in hits if h.exists()]
-    return max(hits, key=lambda p: p.stat().st_mtime) if hits else None
+    # reaches double digits (2.1.100 would lose to 2.1.99). Then prove it runs,
+    # newest first, so a broken newest candidate falls through to an older one.
+    hits = sorted((h for h in hits if h.exists()),
+                  key=lambda p: p.stat().st_mtime, reverse=True)
+    for h in hits:
+        if runnable(h):
+            return h
+    return None
 
 
 def build_command(auto: dict) -> tuple[list[str], str] | tuple[None, str]:
